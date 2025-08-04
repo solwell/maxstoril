@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXSTORE - Отечественный игровой магазин</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: linear-gradient(45deg, rgba(138, 43, 226, 0.3), rgba(0, 191, 255, 0.3));
+            transform: translateY(-2px);
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            border-radius: 20px;
+            padding: 8px 15px;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(138,43,226,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Featured Game */
+        .featured-section {
+            padding: 60px 0;
+        }
+
+        .featured-game {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(0, 191, 255, 0.2));
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .featured-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .featured-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #00bfff;
+        }
+
+        .featured-info p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff00;
+            margin-bottom: 20px;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Games Grid */
+        .games-section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #00bfff;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+            border-color: #00bfff;
+        }
+
+        .game-card-image {
+            height: 150px;
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .game-card:hover .game-card-image::before {
+            left: 100%;
+        }
+
+        .game-card-content {
+            padding: 20px;
+        }
+
+        .game-card h3 {
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .game-card p {
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .game-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag {
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Categories */
+        .categories-section {
+            padding: 40px 0;
+            background: rgba(26, 26, 46, 0.5);
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(0, 191, 255, 0.3));
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: #00bfff;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: #00bfff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .featured-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .patriotic-badge {
+            background: linear-gradient(45deg, #ff0000, #ffffff, #0000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .gosuslugi-btn {
+            background: linear-gradient(45deg, #0066cc, #004499);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .gosuslugi-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.4);
+        }
+
+        .gosuslugi-icon {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.2), rgba(0, 0, 255, 0.2));
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .messenger-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .patriotic-section {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 255, 255, 0.1), rgba(0, 0, 255, 0.1));
+            padding: 40px 0;
+            margin: 40px 0;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .russia-icon {
+            color: #ff0000;
+        }
+
+        .security-icon {
+            color: #00ff00;
+        }
+
+        .support-icon {
+            color: #0066cc;
+        }
+
+        /* Модальное окно Госуслуги */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #f8f9fa;
+            padding: 0;
+            border-radius: 12px;
+            width: 400px;
+            max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: #666;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .gosuslugi-form {
+            padding: 40px 30px;
+            color: #333;
+        }
+
+        .gosuslugi-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gosuslugi-logo {
+            width: 120px;
+            height: 40px;
+            background: #0066cc;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 auto 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .login-button:hover {
+            background: #0052a3;
+        }
+
+        .login-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .forgot-password {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .forgot-password a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .help-icon {
+            position: absolute;
+            top: 20px;
+            right: 50px;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0066cc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Scrollbar */
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #8a2be2, #00bfff);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    MAXSTORE
+                    <span class="patriotic-badge">🇷🇺 РОССИЯ</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#store">Магазин</a></li>
+                    <li><a href="#library">Библиотека</a></li>
+                    <li><a href="#community">Сообщество</a></li>
+                    <li><a href="#support">Поддержка</a></li>
+                </ul>
+                <div class="user-controls">
+                    <input type="text" class="search-box" placeholder="Поиск игр...">
+                    <button class="gosuslugi-btn">
+                        <div class="gosuslugi-icon">ГУ</div>
+                        Войти через Госуслуги
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Добро пожаловать в MAXSTORE</h1>
+                <p>Отечественный игровой магазин - поддерживаем российских разработчиков и создаем будущее игровой индустрии</p>
+                <div class="promo-banner">
+                    <div class="messenger-icon">💬</div>
+                    <h3>Бонус при регистрации!</h3>
+                    <p>При создании аккаунта в подарок получите мессенджер <strong>MAX</strong> - безопасное общение с друзьями-геймерами</p>
+                </div>
+                <button class="btn btn-primary">Начать играть</button>
+            </div>
+        </section>
+
+        <section class="patriotic-section">
+            <div class="container">
+                <h2 class="section-title" style="text-align: center;">🇷🇺 Отечественная игровая платформа</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon russia-icon">🇷🇺</div>
+                        <h3>Российская разработка</h3>
+                        <p>Создано в России, для России. Поддерживаем отечественных разработчиков и независимость игровой индустрии</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon security-icon">🔒</div>
+                        <h3>Безопасность данных</h3>
+                        <p>Все данные хранятся на территории РФ в соответствии с российским законодательством. Полная конфиденциальность</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon support-icon">🎮</div>
+                        <h3>Поддержка в рублях</h3>
+                        <p>Удобная оплата российскими картами, поддержка СБП. Техподдержка на русском языке 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="container">
+                <div class="featured-game">
+                    <div class="featured-content">
+                        <div class="featured-info">
+                            <h2>Cyberpunk 2080</h2>
+                            <p>Погрузитесь в мир будущего, где технологии и человечность сталкиваются в эпическом противостоянии. Исследуйте огромный открытый мир, полный опасностей и возможностей.</p>
+                            <div class="price">1,299 ₽</div>
+                            <button class="btn btn-primary">Купить сейчас</button>
+                        </div>
+                        <div class="game-image">
+                            Превью игры
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-section">
+            <div class="container">
+                <h2 class="section-title">Популярные игры</h2>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>Stellar Warfare</h3>
+                            <p>Космическая стратегия в реальном времени</p>
+                            <div class="game-price">
+                                <span class="price-tag">899 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>Dragon's Quest</h3>
+                            <p>Эпическая RPG с открытым миром</p>
+                            <div class="game-price">
+                                <span class="price-tag">1,499 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>Speed Racer</h3>
+                            <p>Аркадные гонки на высокой скорости</p>
+                            <div class="game-price">
+                                <span class="price-tag">699 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>Mystery Manor</h3>
+                            <p>Детективный квест с головоломками</p>
+                            <div class="game-price">
+                                <span class="price-tag">799 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>Battle Arena</h3>
+                            <p>Многопользовательский шутер</p>
+                            <div class="game-price">
+                                <span class="price-tag">Бесплатно</span>
+                                <button class="add-to-cart">Играть</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-card">
+                        <div class="game-card-image">Скриншот игры</div>
+                        <div class="game-card-content">
+                            <h3>City Builder</h3>
+                            <p>Градостроительный симулятор</p>
+                            <div class="game-price">
+                                <span class="price-tag">1,199 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="container">
+                <h2 class="section-title">Категории игр</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">🎮</div>
+                        <h3>Экшен</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🧙‍♂️</div>
+                        <h3>RPG</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🏎️</div>
+                        <h3>Гонки</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🧩</div>
+                        <h3>Головоломки</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">⚔️</div>
+                        <h3>Стратегии</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">🏃‍♂️</div>
+                        <h3>Платформеры</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MAXSTORE</h3>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Российская разработка</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Служба поддержки</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Руководства</a></li>
+                        <li><a href="#">Форум</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Сообщество</h3>
+                    <ul>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Twitch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Правовая информация</h3>
+                    <ul>
+                        <li><a href="#">Пользовательское соглашение</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Возврат средств</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно Госуслуги -->
+    <div id="gosuslugiModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="help-icon">?</div>
+            
+            <div class="gosuslugi-form" id="loginForm">
+                <div class="gosuslugi-header">
+                    <div class="gosuslugi-logo">ГОСУСЛУГИ</div>
+                    <p style="margin: 0; font-size: 14px; color: #666;">Единый портал государственных и муниципальных услуг</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Телефон / Email / СНИЛС</label>
+                    <input type="text" id="phone" placeholder="Введите данные для входа">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" placeholder="Введите пароль">
+                </div>
+
+                <button class="login-button" id="loginBtn">Войти с паролем</button>
+
+                <div class="forgot-password">
+                    <a href="#">Не можете войти?</a>
+                </div>
+            </div>
+
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Выполняется вход через Госуслуги...</p>
+                <p style="color: #666; font-size: 14px;">Подготавливаем ваш аккаунт MAXSTORE</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Удаляем старые обработчики для кнопок "В корзину" и заменяем их новыми
+        // (новые обработчики уже добавлены выше в цикле authRequiredButtons)
+
+        // Все кнопки, требующие авторизации
+        const authRequiredButtons = [
+            '.btn-primary', // кнопки "Начать играть", "Купить сейчас"
+            '.add-to-cart', // кнопки "В корзину"
+            '.category-card' // карточки категорий
+        ];
+
+        // Кнопка Госуслуги - открытие модального окна
+        const gosuslugiBtn = document.querySelector('.gosuslugi-btn');
+        const modal = document.getElementById('gosuslugiModal');
+        const closeBtn = document.querySelector('.close');
+        const loginForm = document.getElementById('loginForm');
+        const loadingDiv = document.getElementById('loadingDiv');
+        const loginButton = document.getElementById('loginBtn');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+
+        // Функция открытия модального окна
+        function openGosuslugiModal() {
+            modal.style.display = 'block';
+            phoneInput.focus();
+        }
+
+        // Добавляем обработчики на все кнопки, требующие авторизации
+        authRequiredButtons.forEach(selector => {
+            document.querySelectorAll(selector).forEach(button => {
+                // Сохраняем оригинальный обработчик для кнопок "В корзину"
+                const originalHandler = button.onclick;
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Для кнопок "В корзину" показываем специальное сообщение
+                    if (button.classList.contains('add-to-cart')) {
+                        showAuthMessage('Для добавления игр в корзину необходимо войти через Госуслуги');
+                    } 
+                    // Для категорий
+                    else if (button.classList.contains('category-card')) {
+                        showAuthMessage('Для просмотра игр по категориям необходимо войти через Госуслуги');
+                    }
+                    // Для остальных кнопок
+                    else {
+                        showAuthMessage('Для продолжения необходимо войти через Госуслуги');
+                    }
+                    
+                    // Открываем модальное окно
+                    setTimeout(() => {
+                        openGosuslugiModal();
+                    }, 1500);
+                });
+            });
+        });
+
+        // Отдельно обрабатываем основную кнопку Госуслуг
+        gosuslugiBtn.addEventListener('click', function() {
+            openGosuslugiModal();
+        });
+
+        // Функция показа сообщения о необходимости авторизации
+        function showAuthMessage(message) {
+            const authDiv = document.createElement('div');
+            authDiv.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+                    z-index: 1001;
+                    max-width: 350px;
+                    animation: slideInRight 0.5s ease-out;
+                ">
+                    <h3 style="margin: 0 0 10px 0;">🔐 Требуется авторизация</h3>
+                    <p style="margin: 0 0 10px 0;">${message}</p>
+                    <p style="margin: 0; font-size: 14px; opacity: 0.9;">
+                        Сейчас откроется окно входа через Госуслуги...
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(authDiv);
+            
+            // Убираем уведомление через 3 секунды
+            setTimeout(() => {
+                authDiv.remove();
+            }, 3000);
+        }
+
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+            resetForm();
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                resetForm();
+            }
+        });
+
+        // Обработка входа
+        loginButton.addEventListener('click', function() {
+            const phone = phoneInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!phone || !password) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+
+            // Показываем загрузку
+            loginForm.style.display = 'none';
+            loadingDiv.style.display = 'block';
+
+            // Имитация процесса авторизации
+            setTimeout(() => {
+                modal.style.display = 'none';
+                resetForm();
+                
+                // Показываем сообщение об успешном входе
+                showSuccessMessage();
+            }, 3000);
+        });
+
+        function resetForm() {
+            loginForm.style.display = 'block';
+            loadingDiv.style.display = 'none';
+            phoneInput.value = '';
+            passwordInput.value = '';
+        }
+
+        function showSuccessMessage() {
+            const successDiv = document.createElement('div');
+            successDiv.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(45deg, #00ff00, #32cd32);
+                    color: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+                    z-index: 1001;
+                    max-width: 350px;
+                    animation: slideInRight 0.5s ease-out;
+                ">
+                    <h3 style="margin: 0 0 10px 0;">✅ Добро пожаловать в MAXSTORE!</h3>
+                    <p style="margin: 0 0 10px 0;">Авторизация через Госуслуги прошла успешно</p>
+                    <p style="margin: 0; font-size: 14px; opacity: 0.9;">
+                        🎁 Мессенджер MAX начал загрузку<br>
+                        🎮 Скидка 15% активирована<br>
+                        💳 Доступны все способы оплаты
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            // Добавляем анимацию
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Убираем уведомление через 5 секунд
+            setTimeout(() => {
+                successDiv.remove();
+                style.remove();
+            }, 5000);
+        }
+
+        // Обработка Enter в форме
+        [phoneInput, passwordInput].forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginButton.click();
+                }
+            });
+        });
+        document.querySelector('.search-box').addEventListener('input', function(e) {
+            console.log('Поиск:', e.target.value);
+        });
+
+        // Smooth scroll для навигации
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                console.log('Navigate to:', targetId);
+            });
+        });
+    </script>
+</body>
+</html>
